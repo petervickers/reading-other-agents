@@ -1,0 +1,34 @@
+[project]
+name = "rofm"
+version = "0.1.0"
+description = "Reading Other Agents through a Self-Learned Forward Model: A Minimal Case of Submentalizing"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "torch",
+    "tqdm",
+]
+
+[dependency-groups]
+dev = ["ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rofm"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E741", "E731", "SIM108"]   # l/I names and lambda assignments are used in the maths
